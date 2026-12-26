@@ -17,6 +17,7 @@ jobs:
       - run: |
           unzip -q *.zip
           cd AppsCarro
+          sed -i 's/join(codes)/MainActivity.join(codes)/' obd/src/main/java/br/carro/obd/MainActivity.java
           gradle assembleDebug
           cp tv/build/outputs/apk/debug/*.apk ../TV-JoaoPessoa.apk
           cp obd/build/outputs/apk/debug/*.apk ../PainelOBD2.apk
